@@ -1,12 +1,17 @@
 class Solution {
 public:
     int findMin(vector<int>& nums) {
-        int ans = INT_MAX;
-        for (int x : nums) {
-            if (x < ans) {
-                ans = x;
+        int low = 0, high = static_cast<int>(nums.size()) - 1;
+        while (low < high) {
+            int mid = low + (high - low) / 2;
+            if (nums[mid] > nums[high]) {
+                low = mid + 1;
+            } else if (nums[mid] < nums[high]) {
+                high = mid;
+            } else {
+                high--;
             }
         }
-        return ans;
+        return nums[low];
     }
 };
