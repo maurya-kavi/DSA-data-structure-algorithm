@@ -1,21 +1,21 @@
 class Solution {
 public:
-    void dfs(TreeNode* node, int targetSum, vector<int> currPath, vector<vector<int>>& ans) {
+    void dfs(TreeNode* node, int remainingSum, vector<int>& currPath, vector<vector<int>>& ans) {
         if (!node) return;
         currPath.push_back(node->val);
-        if (!node->left && !node->right) {
-            if (targetSum == node->val) {
-                ans.push_back(currPath);
-            }
-            return;
+        if (!node->left && !node->right && remainingSum == node->val) {
+            ans.push_back(currPath);
+        } else {
+            dfs(node->left, remainingSum - node->val, currPath, ans);
+            dfs(node->right, remainingSum - node->val, currPath, ans);
         }
-        dfs(node->left, targetSum - node->val, currPath, ans);
-        dfs(node->right, targetSum - node->val, currPath, ans);
+        currPath.pop_back();
     }
 
     vector<vector<int>> pathSum(TreeNode* root, int targetSum) {
         vector<vector<int>> ans;
-        dfs(root, targetSum, {}, ans);
+        vector<int> currPath;
+        dfs(root, targetSum, currPath, ans);
         return ans;
     }
 };
